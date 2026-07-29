@@ -38,7 +38,7 @@ const App: React.FC = () => {
   return (
     <ThemeProvider>
       <RoleProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Routes>
             {/* Rutas Públicas */}
             <Route element={<PublicLayout />}>
