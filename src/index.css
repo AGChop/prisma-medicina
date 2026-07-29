@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Paleta de colores corporativa para PRISMA Medicina */
+  --color-medblue-50: #f0f7ff;
+  --color-medblue-100: #e0effe;
+  --color-medblue-200: #bae0fd;
+  --color-medblue-300: #7cc2fc;
+  --color-medblue-400: #38a4f9;
+  --color-medblue-500: #0ea5e9;
+  --color-medblue-600: #0284c7;
+  --color-medblue-700: #0b3c5d; /* Color principal institucional */
+  --color-medblue-800: #0d253f; /* Azul profundo secundario */
+  --color-medblue-900: #071526;
+  --color-medblue-950: #030a13;
+
+  --color-medteal-50: #f0fdfa;
+  --color-medteal-100: #ccfbf1;
+  --color-medteal-200: #99f6e4;
+  --color-medteal-500: #14b8a6;
+  --color-medteal-600: #0d9488; /* Verde azulado / Turquesa */
+  --color-medteal-700: #0f766e;
+  --color-medteal-800: #115e59;
+
+  /* Acentos de refracción de prisma */
+  --color-prisma-violet: #8b5cf6;
+  --color-prisma-pink: #ec4899;
+  --color-prisma-amber: #f59e0b;
+  --color-prisma-emerald: #10b981;
+}
+
+/* Variables del sistema y modo claro/oscuro */
+:root {
+  color-scheme: light dark;
+
+  /* Colores de marca y semánticos */
+  --color-brand-primary: #0b3c5d;      /* Azul principal */
+  --color-brand-secondary: #0d253f;    /* Azul profundo */
+  --color-brand-teal: #0d9488;         /* Turquesa */
+  --bg-app: #fcfcf9;                   /* Fondo limpio y ligeramente cálido */
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;           /* Ajustado para mejor legibilidad */
+  --text-muted: #64748b;
+  --border-color: #cbd5e1;             /* Ajustado para contraste */
+  --focus-ring: #0ea5e9;
+
+  /* Etiquetas de estado */
+  --bg-badge-demo: #ccfbf1;
+  --text-badge-demo: #115e59;
+  --bg-badge-soon: #f1f5f9;
+  --text-badge-soon: #475569;
+
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-track: #f1f5f9;
+}
+
+:root.dark {
+  --bg-app: #070b13;                   /* Fondo oscuro premium */
+  --bg-card: #0f172a;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;           /* Mayor contraste sobre fondo oscuro */
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+
+  /* Etiquetas de estado */
+  --bg-badge-demo: #115e59;
+  --text-badge-demo: #99f6e4;
+  --bg-badge-soon: #1e293b;
+  --text-badge-soon: #94a3b8;
+
+  --scrollbar-thumb: #334155;
+  --scrollbar-track: #0f172a;
+}
+
+/* Estilos base */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Configuración de barras de desplazamiento personalizadas */
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+  }
+}
+
+/* Soporte para navegadores WebKit heredados */
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+}
+
+/* Utilidades adicionales */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glassmorphism {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Animaciones suaves */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hover-scale {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .animate-hover-scale:hover {
+    transform: scale(1.02);
+  }
+}
+
+/* Indicadores de foco visibles para accesibilidad por teclado */
+*:focus-visible {
+  outline: 2px solid var(--color-medblue-500, #0ea5e9);
+  outline-offset: 2.5px;
+}
+
+/* Deshabilitar transiciones y animaciones ante la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
