@@ -25,9 +25,9 @@ export const PublicLayout: React.FC = () => {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2.5 group">
-              <img 
-                src={theme === 'dark' ? '/brand/prisma-logo-horizontal-oscuro.png' : '/brand/prisma-logo-horizontal-claro.png'} 
-                alt="PRISMA Medicina" 
+              <img
+                src={`${import.meta.env.BASE_URL}brand/${theme === 'dark' ? 'prisma-logo-horizontal-oscuro.png' : 'prisma-logo-horizontal-claro.png'}`}
+                alt="PRISMA Medicina"
                 className="h-9 md:h-12 w-auto object-contain"
               />
             </Link>
@@ -39,10 +39,9 @@ export const PublicLayout: React.FC = () => {
                   key={link.to}
                   to={link.to}
                   className={({ isActive }) =>
-                    `text-sm font-medium transition-colors hover:text-medblue-600 dark:hover:text-medteal-400 ${
-                      isActive
-                        ? 'text-medblue-700 dark:text-medteal-400 font-semibold'
-                        : 'text-slate-600 dark:text-slate-300'
+                    `text-sm font-medium transition-colors hover:text-medblue-600 dark:hover:text-medteal-400 ${isActive
+                      ? 'text-medblue-700 dark:text-medteal-400 font-semibold'
+                      : 'text-slate-600 dark:text-slate-300'
                     }`
                   }
                 >
@@ -128,9 +127,9 @@ export const PublicLayout: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
             <div className="flex items-center gap-2">
-              <img 
-                src={theme === 'dark' ? '/brand/prisma-isotipo-claro.png' : '/brand/prisma-isotipo-optimizado.png'} 
-                alt="PRISMA Medicina" 
+              <img
+                src={`${import.meta.env.BASE_URL}brand/${theme === 'dark' ? 'prisma-isotipo-claro.png' : 'prisma-isotipo-optimizado.png'}`}
+                alt="PRISMA Medicina"
                 className="h-7 w-auto object-contain"
               />
               <span className="font-display font-bold text-base text-slate-800 dark:text-slate-100">
@@ -144,7 +143,7 @@ export const PublicLayout: React.FC = () => {
               <Link to="/terminos" className="text-slate-500 hover:text-medblue-600 dark:text-slate-400 dark:hover:text-medteal-400">
                 Términos de Uso
               </Link>
-              <button 
+              <button
                 onClick={() => setIsDisclaimerOpen(true)}
                 className="text-slate-500 hover:text-medblue-600 dark:text-slate-400 dark:hover:text-medteal-400 cursor-pointer text-sm font-medium"
               >
