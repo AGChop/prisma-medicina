@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Disclaimer } from '../../components/Disclaimer';
 import { MOCK_AVISOS, MOCK_HERRAMIENTAS } from '../../data/mockData';
-import { checkPermission } from '../../types';
+import { checkPermission } from '../../utils/permissions';
 
 export const AdminDashboard: React.FC = () => {
   const { rol } = useRole();

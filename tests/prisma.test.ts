@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'bun:test';
 import { normalizeText, LocalSearchService, resolveView } from '../src/services/SearchService';
 import { TOOLS_CONFIG, CATEGORIES_CONFIG } from '../src/data/registry';
-import { checkPermission } from '../src/types';
+import { checkPermission } from '../src/utils/permissions';
 import { MOCK_HERRAMIENTAS } from '../src/data/mockData';
 
 // Reutilizamos nombres para consistencia
@@ -235,4 +235,42 @@ describe('PRISMA Medicina - Pruebas Unitarias de Escalabilidad y Brand Kit', () 
       expect(checkPermission('Invitado', 'view_academy')).toBe(false);
     });
   });
+
+  describe('Selector de Usuario Activo por Rol (getActiveUserByRole)', () => {
+    test('Mapea Administrador correctamente', () => {
+      const { getActiveUserByRole } = require('../src/hooks/useActiveUser');
+      const u = getActiveUserByRole('Administrador');
+      expect(u.rol).toBe('Administrador');
+      expect(u.nombre).toBe('Dr. Carlos Mendoza');
+    });
+
+    test('Mapea Docente y Coordinador Académico correctamente', () => {
+      const { getActiveUserByRole } = require('../src/hooks/useActiveUser');
+      const u1 = getActiveUserByRole('Docente');
+      const u2 = getActiveUserByRole('Coordinador Académico');
+      expect(u1.nombre).toBe('Dr. Jorge Esquivel');
+      expect(u2.nombre).toBe('Dr. Jorge Esquivel');
+    });
+
+    test('Mapea Médico del Servicio y Editor Médico correctamente', () => {
+      const { getActiveUserByRole } = require('../src/hooks/useActiveUser');
+      const u1 = getActiveUserByRole('Médico del Servicio');
+      const u2 = getActiveUserByRole('Editor Médico');
+      expect(u1.nombre).toBe('Dra. Lucía Blanco');
+      expect(u2.nombre).toBe('Dra. Lucía Blanco');
+    });
+
+    test('Mapea Invitado correctamente', () => {
+      const { getActiveUserByRole } = require('../src/hooks/useActiveUser');
+      const u = getActiveUserByRole('Invitado');
+      expect(u.estado).toBe('Pendiente');
+    });
+
+    test('Mapea Residente por defecto para cualquier otro rol', () => {
+      const { getActiveUserByRole } = require('../src/hooks/useActiveUser');
+      const u = getActiveUserByRole('Residente');
+      expect(u.nombre).toBe('Dra. Ana Rodríguez');
+    });
+  });
 });
+
